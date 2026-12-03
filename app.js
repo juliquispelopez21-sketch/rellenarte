@@ -1,12 +1,12 @@
 // RellenArte — catálogo y carrito. Configura el WhatsApp comercial en esta constante.
 const WHATSAPP_NUMBER = "59168334805"; // Bolivia: 591 + celular, solo números. Ej.: 59171234567
 const products = [
-{id:"pc",base:"Papa",name:"Relleno de papa con carne",desc:"Masa tradicional de papa con guiso de carne y verduras.",price:8,img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"},
-{id:"pp",base:"Papa",name:"Relleno de papa con pollo",desc:"Suave masa de papa con pollo desmenuzado y guiso casero.",price:8,img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85"},
-{id:"pq",base:"Papa",name:"Relleno de papa con queso",desc:"Una combinación clásica de papa con delicioso queso.",price:8,img:"https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=85"},
-{id:"ac",base:"Arroz",name:"Relleno de arroz con carne",desc:"Arroz seleccionado con guiso de carne y verduras.",price:8,img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=85"},
-{id:"ap",base:"Arroz",name:"Relleno de arroz con pollo",desc:"Arroz con pollo desmenuzado y vegetales.",price:8,img:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=85"},
-{id:"aq",base:"Arroz",name:"Relleno de arroz con queso",desc:"Arroz con queso, una combinación sencilla y deliciosa.",price:8,img:"https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=85"}
+{id:"pc",base:"Papa",name:"Relleno de papa con carne",desc:"Masa tradicional de papa con guiso de carne y verduras.",price:8,img:"assets/rellenos-bolivianos.jpg"},
+{id:"pp",base:"Papa",name:"Relleno de papa con pollo",desc:"Suave masa de papa con pollo desmenuzado y guiso casero.",price:8,img:"assets/rellenos-bolivianos.jpg"},
+{id:"pq",base:"Papa",name:"Relleno de papa con queso",desc:"Una combinación clásica de papa con delicioso queso.",price:8,img:"assets/rellenos-bolivianos.jpg"},
+{id:"ac",base:"Arroz",name:"Relleno de arroz con carne",desc:"Arroz seleccionado con guiso de carne y verduras.",price:8,img:"assets/rellenos-bolivianos.jpg"},
+{id:"ap",base:"Arroz",name:"Relleno de arroz con pollo",desc:"Arroz con pollo desmenuzado y vegetales.",price:8,img:"assets/rellenos-bolivianos.jpg"},
+{id:"aq",base:"Arroz",name:"Relleno de arroz con queso",desc:"Arroz con queso, una combinación sencilla y deliciosa.",price:8,img:"assets/rellenos-bolivianos.jpg"}
 ];
 const $=s=>document.querySelector(s), money=n=>"Bs "+Number(n).toFixed(2).replace(".",",");
 let cart={};try{cart=JSON.parse(localStorage.getItem("rellenarte-cart")||"{}")||{}}catch(e){cart={}}
