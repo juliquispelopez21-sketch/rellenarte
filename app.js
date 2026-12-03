@@ -1,17 +1,17 @@
 // RellenArte — catálogo y carrito. Configura el WhatsApp comercial en esta constante.
 const WHATSAPP_NUMBER = "59168334805"; // Bolivia: 591 + celular, solo números. Ej.: 59171234567
 const products = [
-{id:"pc",base:"Papa",name:"Relleno de papa con carne",desc:"Masa tradicional de papa con guiso de carne y verduras.",price:8,img:"assets/rellenos-bolivianos.jpg"},
-{id:"pp",base:"Papa",name:"Relleno de papa con pollo",desc:"Suave masa de papa con pollo desmenuzado y guiso casero.",price:8,img:"assets/rellenos-bolivianos.jpg"},
-{id:"pq",base:"Papa",name:"Relleno de papa con queso",desc:"Una combinación clásica de papa con delicioso queso.",price:8,img:"assets/rellenos-bolivianos.jpg"},
-{id:"ac",base:"Arroz",name:"Relleno de arroz con carne",desc:"Arroz seleccionado con guiso de carne y verduras.",price:8,img:"assets/rellenos-bolivianos.jpg"},
-{id:"ap",base:"Arroz",name:"Relleno de arroz con pollo",desc:"Arroz con pollo desmenuzado y vegetales.",price:8,img:"assets/rellenos-bolivianos.jpg"},
-{id:"aq",base:"Arroz",name:"Relleno de arroz con queso",desc:"Arroz con queso, una combinación sencilla y deliciosa.",price:8,img:"assets/rellenos-bolivianos.jpg"}
+{id:"pc",base:"Papa",name:"Relleno de papa con carne",desc:"Masa tradicional de papa con guiso de carne y verduras.",price:8,img:"assets/productos-sprite.jpg"},
+{id:"pp",base:"Papa",name:"Relleno de papa con pollo",desc:"Suave masa de papa con pollo desmenuzado y guiso casero.",price:8,img:"assets/productos-sprite.jpg"},
+{id:"pq",base:"Papa",name:"Relleno de papa con queso",desc:"Una combinación clásica de papa con delicioso queso.",price:8,img:"assets/productos-sprite.jpg"},
+{id:"ac",base:"Arroz",name:"Relleno de arroz con carne",desc:"Arroz seleccionado con guiso de carne y verduras.",price:8,img:"assets/productos-sprite.jpg"},
+{id:"ap",base:"Arroz",name:"Relleno de arroz con pollo",desc:"Arroz con pollo desmenuzado y vegetales.",price:8,img:"assets/productos-sprite.jpg"},
+{id:"aq",base:"Arroz",name:"Relleno de arroz con queso",desc:"Arroz con queso, una combinación sencilla y deliciosa.",price:8,img:"assets/productos-sprite.jpg"}
 ];
 const $=s=>document.querySelector(s), money=n=>"Bs "+Number(n).toFixed(2).replace(".",",");
 let cart={};try{cart=JSON.parse(localStorage.getItem("rellenarte-cart")||"{}")||{}}catch(e){cart={}}
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
-function renderProducts(filter="todos"){$("#products").innerHTML=products.filter(p=>filter==="todos"||p.base===filter).map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="pbody"><small>RELLENO ARTESANAL · ${p.base.toUpperCase()}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="pfoot"><span>${money(p.price)} <small>/ unidad</small></span><button class="add" data-add="${p.id}" aria-label="Agregar ${p.name}">＋</button></div></div></article>`).join("")}
+function renderProducts(filter="todos"){$("#products").innerHTML=products.filter(p=>filter==="todos"||p.base===filter).map(p=>`<article class="product"><div class="product-img" role="img" aria-label="${p.name}" style="background-position:${p.pos}"></div><div class="pbody"><small>RELLENO ARTESANAL · ${p.base.toUpperCase()}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="pfoot"><span>${money(p.price)} <small>/ unidad</small></span><button class="add" data-add="${p.id}" aria-label="Agregar ${p.name}">＋</button></div></div></article>`).join("")}
 function save(){localStorage.setItem("rellenarte-cart",JSON.stringify(cart))}
 function total(){return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0)}
 function renderCart(){const entries=products.filter(p=>cart[p.id]>0),count=Object.values(cart).reduce((a,b)=>a+b,0);$("#count").textContent=count;$("#total").textContent=money(total());$("#modalTotal").textContent=money(total());$("#checkout").disabled=!entries.length;$("#cartItems").innerHTML=entries.length?entries.map(p=>`<div class="cart-row"><div><b>${p.name}</b><div class="qty"><button data-qty="${p.id}" data-d="-1">−</button><span>${cart[p.id]}</span><button data-qty="${p.id}" data-d="1">＋</button><button data-remove="${p.id}" aria-label="Eliminar">✕</button></div></div><b>${money(p.price*cart[p.id])}</b></div>`).join(""):'<p class="empty">Tu carrito está vacío. Agrega tus rellenos favoritos.</p>'}
