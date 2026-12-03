@@ -1,12 +1,12 @@
 // RellenArte — catálogo y carrito. Configura el WhatsApp comercial en esta constante.
 const WHATSAPP_NUMBER = "59168334805"; // Bolivia: 591 + celular, solo números. Ej.: 59171234567
 const products = [
-{id:"pc",base:"Papa",name:"Relleno de papa con carne",desc:"Masa tradicional de papa con guiso de carne y verduras.",price:8,img:"assets/productos-sprite.jpg"},
-{id:"pp",base:"Papa",name:"Relleno de papa con pollo",desc:"Suave masa de papa con pollo desmenuzado y guiso casero.",price:8,img:"assets/productos-sprite.jpg"},
-{id:"pq",base:"Papa",name:"Relleno de papa con queso",desc:"Una combinación clásica de papa con delicioso queso.",price:8,img:"assets/productos-sprite.jpg"},
-{id:"ac",base:"Arroz",name:"Relleno de arroz con carne",desc:"Arroz seleccionado con guiso de carne y verduras.",price:8,img:"assets/productos-sprite.jpg"},
-{id:"ap",base:"Arroz",name:"Relleno de arroz con pollo",desc:"Arroz con pollo desmenuzado y vegetales.",price:8,img:"assets/productos-sprite.jpg"},
-{id:"aq",base:"Arroz",name:"Relleno de arroz con queso",desc:"Arroz con queso, una combinación sencilla y deliciosa.",price:8,img:"assets/productos-sprite.jpg"}
+{id:"pc",base:"Papa",name:"Relleno de papa con carne",desc:"Masa tradicional de papa con guiso de carne y verduras.",price:8,img:"assets/productos-sprite.jpg",pos:"0% 0%"},
+{id:"pp",base:"Papa",name:"Relleno de papa con pollo",desc:"Suave masa de papa con pollo desmenuzado y guiso casero.",price:8,img:"assets/productos-sprite.jpg",pos:"50% 0%"},
+{id:"pq",base:"Papa",name:"Relleno de papa con queso",desc:"Una combinación clásica de papa con delicioso queso.",price:8,img:"assets/productos-sprite.jpg",pos:"100% 0%"},
+{id:"ac",base:"Arroz",name:"Relleno de arroz con carne",desc:"Arroz seleccionado con guiso de carne y verduras.",price:8,img:"assets/productos-sprite.jpg",pos:"0% 100%"},
+{id:"ap",base:"Arroz",name:"Relleno de arroz con pollo",desc:"Arroz con pollo desmenuzado y vegetales.",price:8,img:"assets/productos-sprite.jpg",pos:"50% 100%"},
+{id:"aq",base:"Arroz",name:"Relleno de arroz con queso",desc:"Arroz con queso, una combinación sencilla y deliciosa.",price:8,img:"assets/productos-sprite.jpg",pos:"100% 100%"}
 ];
 const $=s=>document.querySelector(s), money=n=>"Bs "+Number(n).toFixed(2).replace(".",",");
 let cart={};try{cart=JSON.parse(localStorage.getItem("rellenarte-cart")||"{}")||{}}catch(e){cart={}}
