@@ -19,4 +19,4 @@ El precio inicial de Bs 8 por unidad es referencial y debe confirmarse antes de 
 Este repositorio está preparado para GitHub Pages. En GitHub abre **Settings → Pages**, selecciona **Deploy from a branch**, elige la rama **main** y la carpeta **/(root)**, y guarda. Espera a que GitHub complete la publicación. La URL será https://juliquispelopez21-sketch.github.io/rellenarte/.
 
 ## Alcance técnico
-El carrito funciona localmente en el navegador. No incluye pasarela de pago, base de datos, administración de inventario ni cuentas de usuario. Las fotografías se cargan desde Unsplash y requieren conexión a internet.
+El carrito funciona localmente en el navegador. No incluye pasarela de pago, base de datos, administración de inventario ni cuentas de usuario. Las fotografías del catálogo usan distintas vistas de rellenos bolivianos proporcionadas para el proyecto y se sirven desde `assets/productos-sprite.jpg`.
