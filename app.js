@@ -1,5 +1,5 @@
 // RellenArte — catálogo y carrito. Configura el WhatsApp comercial en esta constante.
-const WHATSAPP_NUMBER = ""; // Bolivia: 591 + celular, solo números. Ej.: 59171234567
+const WHATSAPP_NUMBER = "59168334805"; // Bolivia: 591 + celular, solo números. Ej.: 59171234567
 const products = [
 {id:"pc",base:"Papa",name:"Relleno de papa con carne",desc:"Masa tradicional de papa con guiso de carne y verduras.",price:8,img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"},
 {id:"pp",base:"Papa",name:"Relleno de papa con pollo",desc:"Suave masa de papa con pollo desmenuzado y guiso casero.",price:8,img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85"},
